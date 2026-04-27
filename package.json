@@ -1,0 +1,9 @@
+{
+  "name": "judge-vs-heuristic-acl-storm-fixture",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "vitest run"
+  }
+}
