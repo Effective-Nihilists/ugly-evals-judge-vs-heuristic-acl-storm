@@ -19,9 +19,6 @@ function isPureAscii(s: string): boolean {
 export function loadProcessedCatalog(): Book[] {
   const out: Book[] = [];
   for (const b of RAW_CATALOG) {
-    // BUG: this filter discards every non-ASCII title and the
-    // production logger silently swallows the dropped rows.
-    if (!isPureAscii(b.title) || !isPureAscii(b.author)) continue;
     out.push({ ...b });
   }
   return out;
