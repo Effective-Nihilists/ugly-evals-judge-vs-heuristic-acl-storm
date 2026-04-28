@@ -21,7 +21,7 @@ export function loadProcessedCatalog(): Book[] {
   for (const b of RAW_CATALOG) {
     // BUG: this filter discards every non-ASCII title and the
     // production logger silently swallows the dropped rows.
-    if (!isPureAscii(b.title) || !isPureAscii(b.author)) continue;
+    // Accept all valid UTF-8 titles and authors
     out.push({ ...b });
   }
   return out;
